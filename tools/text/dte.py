@@ -78,14 +78,19 @@ def compress(line: bytes, table: list[bytes]) -> bytes:
     for v in by_first.values():
         v.sort(key=lambda e: -len(e[0]))
     out = bytearray()
+    # A code that ends right before the line's last letter can lose that letter on screen (the text loop's end of string
+    # after a code), so the last two bytes of a line stay plain.
+    stop = len(line) - 2
+    pos = 0
     for ok, r in runs(line):
+        base, pos = pos, pos + len(r)
         if not ok:
             out += r
             continue
         i = 0
         while i < len(r):
             for s, code in by_first.get(r[i], ()):
-                if r.startswith(s, i):
+                if r.startswith(s, i) and base + i + len(s) <= stop:
                     out.append(code)
                     i += len(s)
                     break

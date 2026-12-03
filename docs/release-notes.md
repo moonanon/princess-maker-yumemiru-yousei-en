@@ -12,11 +12,13 @@ Delta Patcher or Rom Patcher JS. Keep the original Track 2 (audio) and point the
 - A variable-width English font with word wrap, and the menus, lesson and job cards and other picture text redrawn in
   English. Menu highlight bars stretch to fit the English menus.
 
+## Fixed since v1.0
+
+- The seasonal report card's "Stat changes" panel shows one stat per line instead of running them together.
+- A speech bubble could lose its last letter ("Is that the Queen's voice?").
+
 ## Known issues
 
 - This is the first release: the text is still being play-tested. Please report overflowing boxes, leftover Japanese
   and awkward lines in the issues.
-- The "Stat changes" panel on the seasonal report card runs its entries together (the labels are narrower in English
-  than the Japanese layout expects). The numbers are all there; the full stats are on the Status screen.
-- Rarely, a speech bubble drops or garbles its last letter (seen once on "Is that the Queen's voice?").
 - The developers' debug menu (not reachable in normal play) is only partly in English.
