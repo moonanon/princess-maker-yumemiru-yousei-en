@@ -1,0 +1,166 @@
+# English labels for PM.DT0's picture atlases (tools/gfx/labels.py). block/x/y/w/h: the cell in the original file.
+# en: | breaks a line; scale 2 doubles the letters; ink: palette index (default: the cell's second most common).
+block	x	y	w	h	jp	en	scale	ink	fit	outline	art	style
+A8010	0	0	56	32	農場	Farm		D	48	3		narrow
+A8010	56	0	56	32	市場	Market		D	48	3		narrow
+A8010	112	0	56	32	メイド	Maid		D	48	3		narrow
+A8010	168	0	56	32	鉱山	Mine		D	48	3		narrow
+A8010	0	32	56	32	大工	Carpenter		D	48	3		narrow
+A8010	56	32	56	32	家庭教師	Tutor		D	48	3		narrow
+A8010	112	32	56	32	子守り	Babysitter		D	48	3		narrow
+A8010	168	32	56	32	王宮	Palace		D	48	3		narrow
+A8010	0	64	56	32	用心棒	Bodyguard		D	48	3		narrow
+A8010	56	64	56	32	家事手伝い	Housework		D	48	3		narrow
+A8010	112	64	56	32	酒場	Tavern		D	48	3		narrow
+A8010	168	64	56	32	ホステス	Hostess		D	48	3		narrow
+A8010	0	96	56	32	学校	Studies		D	48	3		narrow
+A8010	56	96	56	32	武術道場	Martial|Arts		D	48	3		narrow
+A8010	112	96	56	32	ダンス教室	Dance		D	48	3		narrow
+A8010	168	96	56	32	自由行動	Free|Time		D	48	3		narrow
+A8010	0	128	56	32	料理教室	Cooking		D	48	3		narrow
+A8010	56	128	56	32	音楽教室	Music		D	48	3		narrow
+A8010	112	128	56	32	絵画教室	Painting		D	48	3		narrow
+A8010	168	128	56	32	自宅で休む	Rest		D	48	3		narrow
+A8010	0	160	56	32	行儀見習	Etiquette		D	48	3		narrow
+A8010	56	160	56	32	教会	Church		D	48	3		narrow
+A8010	112	160	56	32	断食道場	Fasting		D	48	3		narrow
+A8010	168	160	56	32	入院	Hospital		D	48	3		narrow
+A8010	112	192	56	32	ネコの看病	Cat|Nursing		D	48	3		narrow
+A8010	168	192	56	32	バカンス	Vacation		D	48	3		narrow
+60000	0	4	56	32	白羊宮	Aries						narrow
+60000	56	4	56	32	金牛宮	Taurus						narrow
+60000	112	4	56	32	双児宮	Gemini						narrow
+60000	168	4	56	32	A型	A	2					bold
+60000	0	44	56	32	巨蟹宮	Cancer						narrow
+60000	56	44	56	32	獅子宮	Leo						narrow
+60000	112	44	56	32	処女宮	Virgo						narrow
+60000	168	44	56	32	B型	B	2					bold
+60000	0	84	56	32	天秤宮	Libra						narrow
+60000	56	84	56	32	天蝎宮	Scorpio						narrow
+60000	112	84	56	32	人馬宮	Sagittarius						narrow
+60000	168	84	56	32	O型	O	2					bold
+60000	0	124	56	32	磨羯宮	Capricorn						narrow
+60000	56	124	56	32	宝瓶宮	Aquarius						narrow
+60000	112	124	56	32	双魚宮	Pisces						narrow
+60000	168	124	56	32	AB型	AB	2					bold
+60000	0	158	56	42	商人	Merchant						narrow
+60000	56	158	56	42	旅芸人	Performer						narrow
+60000	112	158	56	42	引退騎士	Knight						narrow
+60000	168	158	56	42	風来坊	Free|Spirit						narrow
+60000	0	200	56	40	旅の僧侶	Priest						narrow
+60000	56	200	56	40	没落貴族	Fallen|Noble						narrow
+140000	8	52	52	22	身長	Height						bold
+140000	8	76	52	22	体重	Weight						bold
+140000	8	100	52	22	バスト	Bust						bold
+140000	8	124	52	22	ウエスト	Waist						bold
+140000	8	148	52	22	ヒップ	Hips						bold
+140000	144	100	108	24	父親の職業	Father's Job						bold
+24010	88	160	16	8	1日	Day		3			day	narrow
+24010	96	152	16	8	フェーズ	Ph.		3			phase	narrow
+14603C	8	52	80	22	スタミナ	Stamina						bold
+14603C	8	76	80	22	知力	Intellect						bold
+14603C	8	100	80	22	気力	Willpower						bold
+14603C	8	124	80	22	プライド	Pride						bold
+14603C	8	148	80	22	モラル	Morality						bold
+14603C	136	4	80	22	気品	Grace						bold
+14603C	136	27	80	22	気だて	Temperance						bold
+14603C	136	52	80	22	センス	Taste						bold
+14603C	136	76	80	22	魅力	Charm						bold
+14603C	136	100	80	22	ストレス	Stress						bold
+14603C	136	124	80	22	武勇	Valor						bold
+14603C	136	148	80	22	信頼度	Trust						bold
+14C078	0	51	136	23	最多実行アルバイト	Top job						bold
+14C078	0	84	136	22	最多実行訓練	Top lesson						bold
+14C078	0	115	136	22	子猫の名前	Kitten's name						bold
+14C078	0	147	136	22	所持金	Gold						bold
+14C078	248	63	8	9	回	x						bold
+14C078	248	95	8	9	回	x						bold
+47E1C	0	0	56	32	ぬいぐるみ	Teddy|bear						narrow
+47E1C	56	0	56	32	詩集	Poem						narrow
+47E1C	112	0	56	32	花束	Bouquet						narrow
+47E1C	168	0	56	32	ごちそう	Feast						narrow
+47E1C	0	32	56	32	動きやすい服	Sportswear						narrow
+47E1C	56	32	56	32	豪華なドレス	Fancy|dress						narrow
+47E1C	112	32	56	32	おしゃれな服	Chic|outfit						narrow
+47E1C	168	32	56	32	スマイル	Smile						narrow
+47E1C	0	64	56	32	闇のスーツ	Dark|Suit						narrow
+47E1C	56	64	56	32	南国のドレス	Tropical|dress						narrow
+47E1C	112	64	56	32	ウサギのスーツ	Bunny|suit						narrow
+47E1C	168	64	56	32	妖精の蜜	Faery|Nectar						narrow
+47E1C	0	96	56	32	知恵の実	Fruit of|Wisdom						narrow
+47E1C	56	96	56	32	栄光の果実	Fruit of|Glory						narrow
+47E1C	112	96	56	32	秩序の種	Seed of|Order						narrow
+47E1C	168	96	56	32	高貴なる泉水	Noble|Water						narrow
+4BE58	0	0	56	32	ティーカップ	Teacup						narrow
+4BE58	56	0	56	32	新しい靴	New|shoes						narrow
+4BE58	112	0	56	32	靴下	Socks						narrow
+4BE58	168	0	56	32	ハンカチ	Handker-|chief						narrow
+4BE58	0	32	56	32	算盤	Abacus						narrow
+4BE58	56	32	56	32	手帳	Notebook						narrow
+4BE58	112	32	56	32	万年筆	Fountain|pen						narrow
+4BE58	168	32	56	32	ハーモニカ	Harmonica						narrow
+4BE58	0	64	56	32	フェルトの帽子	Felt hat						narrow
+4BE58	56	64	56	32	横笛	Flute						narrow
+4BE58	112	64	56	32	托鉢袋	Alms bag						narrow
+4BE58	168	64	56	32	数珠	Prayer|beads						narrow
+4BE58	0	96	56	32	法衣	Robe						narrow
+4BE58	56	96	56	32	マント	Cape						narrow
+4BE58	112	96	56	32	家紋入りのテーブルクロス	Crested|tablecloth						narrow
+4BE58	168	96	56	32	羽根飾り	Feather|plume						narrow
+4BE58	0	128	56	32	短剣	Dagger						narrow
+4BE58	56	128	56	32	剣の柄飾り	Hilt|ornament						narrow
+4BE58	112	128	56	32	楯	Shield						narrow
+4BE58	168	128	56	32	白いギター	White|guitar						narrow
+4BE58	0	160	56	32	黒い皮のジャンパー	Leather|jacket						narrow
+4BE58	56	160	56	32	赤いネッカチーフ	Red neck-|erchief						narrow
+4BE58	112	160	56	32	やさしさのくし	Comb of|Kindness						narrow
+4BE58	168	160	56	32	芸術の水飴	Syrup of|Art						narrow
+4BE58	0	192	56	32	魅惑の香水	Perfume of|Allure						narrow
+4BE58	56	192	56	32	武神の剣	War God's|Sword						narrow
+4BE58	112	192	56	32	普段着	Everyday|clothes						narrow
+4BE58	168	192	56	32	すずしい服	Summer|clothes						narrow
+4BE58	0	224	56	32	あたたかい服	Winter|clothes						narrow
+4BE58	56	224	56	32	キャットスーツ	Catsuit						narrow
+4BE58	112	224	56	32	チーマーの服	Punk|outfit						narrow
+167E1C	0	4	56	32	めだま焼き	Fried egg						narrow
+167E1C	56	4	56	32	ライスボール	Rice ball						narrow
+167E1C	112	4	56	32	ゆでたまご	Boiled egg						narrow
+167E1C	168	4	56	32	ハムサラダ	Ham salad						narrow
+167E1C	0	38	56	44	スパゲティ	Spaghetti						narrow
+167E1C	56	38	56	44	カレーライス	Curry rice						narrow
+167E1C	112	38	56	44	ハンバーグ	Hamburg|steak						narrow
+167E1C	168	38	56	44	チャイナヌードルスープ	Noodle|soup						narrow
+167E1C	0	84	56	34	黒豚のカツレット	Pork|cutlet						narrow
+167E1C	56	84	56	34	サケのムニエル	Salmon|meuniere						narrow
+167E1C	112	84	56	34	アイガモのポトフ	Duck|pot-au-feu						narrow
+167E1C	168	84	56	34	ヒレミニヨンステーキ	Filet|mignon						narrow
+167E1C	0	120	56	40	仔牛のオレンジソースがけ	Veal a|l'orange						narrow
+167E1C	56	120	56	40	車エビの甘酢バターソテー	Prawn|saute						narrow
+167E1C	112	120	56	40	スズキのピカタ小悪魔風	Sea bass|piccata						narrow
+167E1C	168	120	56	40	舌ビラメのパイ包み王朝風	Sole in|pastry						narrow
+167E1C	0	160	56	42	アイガモの白ワイン煮海岸風	Duck in|white wine						narrow
+167E1C	56	160	56	42	アンコウの活け造り	Anglerfish|sashimi						narrow
+167E1C	112	160	56	42	おはな	Flowers						narrow
+167E1C	168	160	56	42	花ビンの花	Vase of|flowers						narrow
+167E1C	0	204	56	34	初日の出	New Year|sunrise						narrow
+167E1C	56	204	56	34	山岳風景	Mountain|view						narrow
+167E1C	112	204	56	34	走る馬	Running|horse						narrow
+167E1C	168	204	56	34	妖精と花畑	Fairy and|flowers						narrow
+16FE58	0	0	56	32	お金	Gold	2					narrow
+20000	88	208	16	16	年	Yr						regular
+20000	48	208	16	16	歳	yr						regular
+20000	64	208	24	16	ヶ月	mo						regular
+24010	0	216	16	12	-	Jan						narrow
+24010	16	216	16	12	-	Feb						narrow
+24010	32	216	16	12	-	Mar						narrow
+24010	48	216	16	12	-	Apr						narrow
+24010	64	216	16	12	-	May						narrow
+24010	80	216	16	12	-	Jun						narrow
+24010	96	216	16	12	-	Jul						narrow
+24010	112	216	16	12	-	Aug						narrow
+24010	0	228	16	12	-	Sep						narrow
+24010	16	228	16	12	-	Oct						narrow
+24010	32	228	16	12	-	Nov						narrow
+24010	48	228	16	12	-	Dec						narrow
+24010	64	228	32	12	-	early						narrow
+24010	96	228	32	12	-	late						narrow

@@ -1,0 +1,29 @@
+/* Each output section is one patch site in PM3.EXE (RAM addresses; file offset = addr - 0x80040000 + 0x800), in
+   address order, except .dtab and .dte, which go into PM.DT0's font (loaded at 801714F4, glyph 0 = 64 bytes each). tools/build.py checks every section against the bytes it replaces. */
+name_check_rest = 0x8008373C;        /* the name check's second list (secret names) */
+loop_exit = 0x80054E2C;
+date_done = 0x8007B7B8;             /* the date strip routine after its month and phase parts */              /* the text loop's way out for this frame */
+SECTIONS
+{
+  .plain  0x80042A1C : { *(.plain) }   /* kanji path (the old profanity words, 72 bytes) */
+  .pan1   0x8004EA34 : { *(.pan1) }    /* name panel: line 1 centring */
+  .pan2   0x8004EA6C : { *(.pan2) }    /* line 1 sprite width */
+  .pan3   0x8004EAFC : { *(.pan3) }    /* line 2 centring */
+  .pan4   0x8004EB34 : { *(.pan4) }    /* line 2 sprite width */
+  .loop   0x80054650 : { *(.loop) }    /* the text loop's budget test (13) */
+  .fx1    0x80054A98 : { *(.fx1) }     /* caller: width for the flag 0x10 pass (3) */
+  .fx2    0x80054AC0 : { *(.fx2) }     /* caller: width for the drop shadow pass (3) */
+  .upload 0x80054B18 : { *(.upload) }  /* caller: LoadImage width (3 instructions) */
+  .adv    0x80054B4C : { *(.adv) }     /* caller: cursor advance (3) */
+  .line   0x80054B8C : { *(.line) }    /* caller: line-length counter (5) */
+  .cave   0x80058C78 : { *(.cave) }    /* the draw function's single-byte path, up to 80058EC8 */
+  .khook  0x800590A8 : { *(.khook) }   /* the kanji path's return (3) */
+  .date   0x8007B684 : { *(.date) }    /* date strip: month and phase cells by table (77 instructions) */
+  .page   0x800813C4 : { *(.page) }    /* name entry opens on the ABC page (9) */
+  .names  0x800836A4 : { *(.names) }   /* name check: skips the profanity loop (2) */
+  .wide   0x800836AC : { *(.wide) }    /* kanji hook: full-width Latin drawn half-width (the old profanity loop, 140 bytes) */
+  .nlen   0x800A9348 : { *(.nlen) }    /* name width for the panel (freed profanity words, 64 bytes) */
+  .dtab   0x801734B4 : { *(.dtab) }    /* PM.DT0 font, glyph 0x7F: dictionary offsets (64 bytes) */
+  .dte    0x80175374 : { *(.dte) }     /* PM.DT0 font, glyphs 0xFA-0xFF: dictionary decoder and letters (384 bytes) */
+  /DISCARD/ : { *(.text) *(.data) *(.bss) *(.MIPS.abiflags) *(.reginfo) *(.pdr) }
+}
