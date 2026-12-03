@@ -98,7 +98,7 @@ EXE_BYTES = {0x800A1286: (0x0E, 0x10), 0x800A16B2: (0x0E, 0x10),
              0x8009E1D4: (176, 172)}
 
 # patch site -> bytes it may use (the code it replaces)
-SITES = {'.loop': 0x80054684 - 0x80054650, '.cave': 0x80058EC8 - 0x80058C78, '.khook': 12, '.fx1': 12, '.fx2': 12, '.upload': 12, '.adv': 12, '.line': 20, '.page': 36, '.names': 8, '.wide': 0x8C, '.plain': 72, '.nlen': 64, '.pan1': 4, '.pan2': 4, '.pan3': 4, '.pan4': 4,
+SITES = {'.loop': 0x80054684 - 0x80054650, '.cave': 0x80058EC8 - 0x80058C78, '.khook': 12, '.hlbar': 48, '.fx1': 12, '.fx2': 12, '.upload': 12, '.adv': 12, '.line': 20, '.page': 36, '.names': 8, '.wide': 0x8C, '.plain': 72, '.nlen': 64, '.pan1': 4, '.pan2': 4, '.pan3': 4, '.pan4': 4,
          '.date': 0x8007B7B8 - 0x8007B684, '.dtab': 64, '.dte': 384}
 # sections that go into PM.DT0's font (in RAM from 801714F4, glyph 0x20 at file offset 0x10) instead of PM3.EXE
 FONT_RAM = 0x801714F4

@@ -16,6 +16,7 @@ SECTIONS
   .upload 0x80054B18 : { *(.upload) }  /* caller: LoadImage width (3 instructions) */
   .adv    0x80054B4C : { *(.adv) }     /* caller: cursor advance (3) */
   .line   0x80054B8C : { *(.line) }    /* caller: line-length counter (5) */
+  .hlbar  0x800564D0 : { *(.hlbar) }   /* {ESC ]}: menu highlight width (12) */
   .cave   0x80058C78 : { *(.cave) }    /* the draw function's single-byte path, up to 80058EC8 */
   .khook  0x800590A8 : { *(.khook) }   /* the kanji path's return (3) */
   .date   0x8007B684 : { *(.date) }    /* date strip: month and phase cells by table (77 instructions) */

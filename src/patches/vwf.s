@@ -408,3 +408,20 @@ months:
 phases:
 	.2byte 192, 228, 32, 0           # early
 	.2byte 224, 228, 32, 0           # late
+
+# Menu choice highlight ({ESC ]} at 8005648C): the bar was the item's drawn width, which the narrower English leaves
+# short of the window (sized by the old fixed widths). Make it run to the window's text edge (width at +0x08, the text
+# loop's 32 px ASCII margin), or the drawn width if that is wider. $2 = this item's record, $4 = cursor x in words.
+	.section .hlbar, "ax"
+	sll   $3, $4, 2
+	lhu   $6, 0x44($2)        # item x
+	lw    $5, 0x34($fp)       # window
+	subu  $3, $3, $6          # drawn width
+	lhu   $7, 0x8($5)         # window width
+	addiu $6, $6, 32
+	subu  $7, $7, $6          # width - x - margin
+	slt   $8, $3, $7
+	beqz  $8, 1f
+	nop
+	move  $3, $7
+1:	nop
