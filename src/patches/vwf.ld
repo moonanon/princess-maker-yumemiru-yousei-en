@@ -16,10 +16,12 @@ SECTIONS
   .upload 0x80054B18 : { *(.upload) }  /* caller: LoadImage width (3 instructions) */
   .adv    0x80054B4C : { *(.adv) }     /* caller: cursor advance (3) */
   .line   0x80054B8C : { *(.line) }    /* caller: line-length counter (5) */
+  .kjump  0x80055E50 : { *(.kjump) }   /* {ESC k} handler: to .kline (2) */
   .hlbar  0x800564D0 : { *(.hlbar) }   /* {ESC ]}: menu highlight width (12) */
   .cave   0x80058C78 : { *(.cave) }    /* the draw function's single-byte path, up to 80058EC8 */
   .khook  0x800590A8 : { *(.khook) }   /* the kanji path's return (3) */
   .date   0x8007B684 : { *(.date) }    /* date strip: month and phase cells by table (77 instructions) */
+  .kline  0x8007B724 : { *(.kline) }   /* report panel line break (the date routine's freed tail) */
   .page   0x800813C4 : { *(.page) }    /* name entry opens on the ABC page (9) */
   .names  0x800836A4 : { *(.names) }   /* name check: skips the profanity loop (2) */
   .wide   0x800836AC : { *(.wide) }    /* kanji hook: full-width Latin drawn half-width (the old profanity loop, 140 bytes) */

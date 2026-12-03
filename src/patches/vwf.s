@@ -425,3 +425,40 @@ phases:
 	nop
 	move  $3, $7
 1:	nop
+
+# Report card stat panel ({ESC k}, handler 80055E50): each entry is its own string ending in {ESC k}. The Japanese filled
+# the narrow window one entry per line; the narrower English let the next entry follow on the same line. The game joins
+# the entries, so when an {ESC k} has anything but a space, {n} or another code after it (the opening one is followed by
+# {ESC f}, the closing one by the next entry) (only the report entries, 07D;
+# the lesson panels close with one of those), start a new line. Same flag toggle and
+# exit as the original handler.
+	.section .kjump, "ax"
+	j     k_end_line
+	nop
+	.section .kline, "ax"
+k_end_line:
+	lw    $2, 0x34($fp)       # window
+	lw    $4, 0x2c($2)
+	lui   $3, 1
+	xor   $4, $4, $3          # toggle flag 0x10000, as before
+	sw    $4, 0x2c($2)
+	lw    $5, 0x30($fp)       # string
+	lw    $3, 0x10($fp)       # index of the k
+	nop
+	addu  $5, $5, $3
+	lbu   $5, 1($5)
+	ori   $6, $zero, 0x20
+	beq   $5, $6, 1f          # a space follows (lesson panels): leave the line alone
+	ori   $6, $zero, 0x0A
+	beq   $5, $6, 1f          # {n} follows: it breaks the line itself
+	ori   $6, $zero, 0x1B
+	beq   $5, $6, 1f          # a code follows: the region's opening {ESC k}
+	nop
+	jal   0x80055198          # new line
+	move  $4, $2
+1:	lw    $3, 0x10($fp)
+	nop
+	addiu $3, $3, 1
+	sw    $3, 0x10($fp)
+	j     0x80057CA8
+	nop
