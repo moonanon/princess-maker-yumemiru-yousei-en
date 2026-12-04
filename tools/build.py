@@ -87,6 +87,8 @@ def exe_bytes(en: str) -> bytes:
 # single bytes: name-entry button x (8 px columns); "ABC" is wider than 英, so the button after it moves right as on
 # the ABC page
 EXE_BYTES = {0x800A1286: (0x0E, 0x10), 0x800A16B2: (0x0E, 0x10),
+             # text loop: room kept at a line's end before a single-byte letter (32 px, for a 16 px kanji); ours are <= 8
+             0x80054C64: (0x20, 0x08),
              # date strip parts (x; tpage y high byte; w), see .date in vwf.s: Yr 120, year 136, month 148, phase 168
              0x8009E0CC: (136, 120), 0x8009DFF0: (128, 136),
              0x8009E01C: (152, 148), 0x8009E029: (0, 1), 0x8009E034: (8, 16),

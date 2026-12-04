@@ -28,7 +28,7 @@ from dump_script import dump  # noqa: E402
 from evx import SLOT, chunks  # noqa: E402
 import dte  # noqa: E402
 
-WRAP = 127      # the bubble breaks the line itself once the cursor reaches 128 px; a line that long gets a blank one
+WRAP = 151      # the bubble breaks the line itself once the cursor reaches 152 px; a line that long gets a blank one
 VAR_PX = 48     # a name or number printed by {ESC %}var
 # The VM's opcode 77 (handler 8006430C) takes menu and stat panel strings and halts with "STRsetch er" when one starts
 # past 0x5000: LAYOUT lines are only moved below it (their own old bytes always are).
