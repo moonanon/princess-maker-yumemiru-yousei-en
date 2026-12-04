@@ -235,6 +235,26 @@ plain:
 	lui   $v0, %hi(upl)
 	lhu   $v0, %lo(upl)($v0)
 	nop
+	.section .lsync, "ax"           # was: jal 80085D9C (LoadImage)
+	jal   ldsync
+	.section .ldsync, "ax"
+# LoadImage starts the cell's DMA to VRAM and returns; the next letter is drawn into the same buffer straight away.
+# Emulators that time DMA (Beetle PSX, PCSX ReARMed, SwanStation) then upload part of the next letter. Wait for DMA2.
+ldsync:
+	addiu $sp, $sp, -24
+	sw    $ra, 16($sp)
+	jal   0x80085D9C                # LoadImage(rect, cell)
+	nop
+	lui   $t0, 0x1F80
+1:	lw    $t1, 0x10A8($t0)          # DMA2 (GPU) channel control: bit 24 = busy
+	nop
+	sll   $t1, $t1, 7
+	bltz  $t1, 1b
+	nop
+	lw    $ra, 16($sp)
+	nop                             # load delay
+	jr    $ra
+	addiu $sp, $sp, 24
 	.section .adv, "ax"             # was: lw a1,0x30(fp) / nop / sra a0,a1,2
 	lui   $a0, %hi(adv)
 	lhu   $a0, %lo(adv)($a0)

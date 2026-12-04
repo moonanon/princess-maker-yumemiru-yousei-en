@@ -14,6 +14,7 @@ SECTIONS
   .fx1    0x80054A98 : { *(.fx1) }     /* caller: width for the flag 0x10 pass (3) */
   .fx2    0x80054AC0 : { *(.fx2) }     /* caller: width for the drop shadow pass (3) */
   .upload 0x80054B18 : { *(.upload) }  /* caller: LoadImage width (3 instructions) */
+  .lsync  0x80054B3C : { *(.lsync) }   /* caller: its LoadImage call, to .ldsync (1) */
   .adv    0x80054B4C : { *(.adv) }     /* caller: cursor advance (3) */
   .line   0x80054B8C : { *(.line) }    /* caller: line-length counter (5) */
   .kjump  0x80055E50 : { *(.kjump) }   /* {ESC k} handler: to .kline (2) */
@@ -25,6 +26,7 @@ SECTIONS
   .page   0x800813C4 : { *(.page) }    /* name entry opens on the ABC page (9) */
   .names  0x800836A4 : { *(.names) }   /* name check: skips the profanity loop (2) */
   .wide   0x800836AC : { *(.wide) }    /* kanji hook: full-width Latin drawn half-width (the old profanity loop, 140 bytes) */
+  .ldsync 0x800A1E08 : { *(.ldsync) }  /* LoadImage, then wait for its DMA (freed profanity words, 56 bytes) */
   .nlen   0x800A9348 : { *(.nlen) }    /* name width for the panel (freed profanity words, 64 bytes) */
   .dtab   0x801734B4 : { *(.dtab) }    /* PM.DT0 font, glyph 0x7F: dictionary offsets (64 bytes) */
   .dte    0x80175374 : { *(.dte) }     /* PM.DT0 font, glyphs 0xFA-0xFF: dictionary decoder and letters (384 bytes) */
