@@ -12,6 +12,12 @@ Delta Patcher or Rom Patcher JS. Keep the original Track 2 (audio) and point the
 - A variable-width English font with word wrap, and the menus, lesson and job cards and other picture text redrawn in
   English. Menu highlight bars stretch to fit the English menus.
 
+## What's new in v1.2
+
+- Letters no longer get garbled in PCSX ReARMed, Beetle PSX and SwanStation (RetroArch). Each letter's upload to
+  video memory now finishes before the next one is drawn (issue #2).
+- English lines use the full width of the speech bubbles instead of stopping well short of the right edge.
+
 ## What's new in v1.1
 
 - The seasonal report card's "Stat changes" panel shows one stat per line instead of running them together.
