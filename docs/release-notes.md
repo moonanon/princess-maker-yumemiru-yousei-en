@@ -16,7 +16,9 @@ Delta Patcher or Rom Patcher JS. Keep the original Track 2 (audio) and point the
 
 - Letters no longer get garbled in PCSX ReARMed, Beetle PSX and SwanStation (RetroArch). Each letter's upload to
   video memory now finishes before the next one is drawn (issue #2).
-- English lines use the full width of the speech bubbles instead of stopping well short of the right edge.
+- English lines use the full width of the speech bubbles, the Faery Queen's dream and the save screen instead of
+  stopping well short of the right edge.
+- English names type without gaps on the name-entry screen (kana keep their full-width spacing).
 
 ## What's new in v1.1
 
