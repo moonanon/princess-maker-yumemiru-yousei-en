@@ -482,3 +482,67 @@ k_end_line:
 	sw    $3, 0x10($fp)
 	j     0x80057CA8
 	nop
+
+# Name entry: each typed key's grid entry (12 bytes: key, x, y, label) goes into a pointer list at 800AC0D8, count at
+# 80177230, and its label is drawn into VRAM at 0x340 + count * 4 words (16 px slots), with the cursor box on screen at
+# 0x90 + count * 16 (and 0xB0 + count * 32 in half pixels at 800802A4). Place each by the widths of the labels before
+# it (a one-byte or full-width Latin label is 8 px), so English names type without gaps and kana keep their 16 px slots.
+	.section .ne1, "ax"             # delete: was sll v0,v1,2 / addiu v1,v0,0x340
+	jal   nx
+	nop
+	.section .ne2, "ax"             # type: was sll v1,a0,2 / addiu a1,v1,0x340
+	jal   nx
+	nop
+	.section .ne3, "ax"             # delete (second path): the same
+	jal   nx
+	nop
+	.section .ne4, "ax"             # the list at 0xB0 + count * 32 (half pixels): was sll v0,v1,5 / addiu v1,v0,0xB0
+	jal   nxbox
+	nop
+	.section .ne5, "ax"             # cursor box after the name: was sll v0,v1,4 / addiu v1,v0,0x90
+	jal   nxcur
+	nop
+	.section .nx, "ax"
+nx:                                 # -> v1 = a1 = VRAM x (words) of the next slot; keeps v0
+	lui   $t1, 0x8018
+	lw    $t1, -0x4DD0($t1)         # count
+	lui   $t2, 0x800B
+	addiu $t2, $t2, -0x3F28         # 800AC0D8: the typed entries
+	sll   $t1, $t1, 2
+	addu  $t1, $t1, $t2             # end of the list
+	li    $v1, 0x340
+1:	beq   $t2, $t1, 2f
+	lw    $t3, 0($t2)
+	addiu $t2, $t2, 4
+	lw    $t3, 4($t3)               # its label
+	nop
+	lbu   $t5, 0($t3)
+	lbu   $t3, 1($t3)
+	sltiu $t6, $t5, 0x80            # a one-byte letter,
+	xori  $t5, $t5, 0x82
+	sltiu $t5, $t5, 1
+	sltiu $t3, $t3, 0x9B
+	and   $t3, $t3, $t5             # or full-width 0-9 A-Z a-z (824F-829A), drawn 8 px by .wide:
+	or    $t3, $t3, $t6
+	addiu $v1, $v1, 4
+	sll   $t3, $t3, 1               # 2 words, not 4
+	b     1b
+	subu  $v1, $v1, $t3
+2:	jr    $ra
+	move  $a1, $v1
+nxcur:                              # -> v1 = cursor box x on screen (pixels)
+	move  $t4, $ra
+	jal   nx
+	nop
+	addiu $v1, $v1, -0x340
+	sll   $v1, $v1, 2
+	jr    $t4
+	addiu $v1, $v1, 0x90
+nxbox:                              # -> v1 = the same in half pixels, from 0xB0
+	move  $t4, $ra
+	jal   nx
+	nop
+	addiu $v1, $v1, -0x340
+	sll   $v1, $v1, 3
+	jr    $t4
+	addiu $v1, $v1, 0xB0

@@ -23,12 +23,18 @@ SECTIONS
   .khook  0x800590A8 : { *(.khook) }   /* the kanji path's return (3) */
   .date   0x8007B684 : { *(.date) }    /* date strip: month and phase cells by table (77 instructions) */
   .kline  0x8007B724 : { *(.kline) }   /* report panel line break (the date routine's freed tail) */
+  .ne4    0x800802A4 : { *(.ne4) }     /* name entry: cursor box x (2) */
   .page   0x800813C4 : { *(.page) }    /* name entry opens on the ABC page (9) */
+  .ne5    0x80081914 : { *(.ne5) }     /* name entry: cursor box x (2) */
+  .ne1    0x80082278 : { *(.ne1) }     /* name entry: delete, slot x (2) */
+  .ne2    0x80082360 : { *(.ne2) }     /* name entry: type, slot x (2) */
+  .ne3    0x8008245C : { *(.ne3) }     /* name entry: delete (second path), slot x (2) */
   .names  0x800836A4 : { *(.names) }   /* name check: skips the profanity loop (2) */
   .wide   0x800836AC : { *(.wide) }    /* kanji hook: full-width Latin drawn half-width (the old profanity loop, 140 bytes) */
   .ldsync 0x800A1E08 : { *(.ldsync) }  /* LoadImage, then wait for its DMA (freed profanity words, 56 bytes) */
   .nlen   0x800A9348 : { *(.nlen) }    /* name width for the panel (freed profanity words, 64 bytes) */
   .dtab   0x801734B4 : { *(.dtab) }    /* PM.DT0 font, glyph 0x7F: dictionary offsets (64 bytes) */
+  .nx     0x801752B4 : { *(.nx) }      /* PM.DT0 font, glyphs 0xF7-0xF9: name entry slot x (192 bytes) */
   .dte    0x80175374 : { *(.dte) }     /* PM.DT0 font, glyphs 0xFA-0xFF: dictionary decoder and letters (384 bytes) */
   /DISCARD/ : { *(.text) *(.data) *(.bss) *(.MIPS.abiflags) *(.reginfo) *(.pdr) }
 }
